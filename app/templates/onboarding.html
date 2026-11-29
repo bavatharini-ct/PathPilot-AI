@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personalise your PathPilot AI career journey.">
+    <title>Build Your Profile | PathPilot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/onboarding.css') }}">
+</head>
+<body>
+<main class="onboarding-layout">
+
+    <header class="topbar">
+        <a href="#" class="brand">
+            <span class="brand-mark">P</span>
+            <span>PathPilot <strong>AI</strong></span>
+        </a>
+        <span class="step-indicator">YOUR CAREER JOURNEY</span>
+    </header>
+
+    <section class="onboarding-container">
+
+        <div class="page-heading">
+            <span class="eyebrow">LET'S GET TO KNOW YOU</span>
+            <h1>Every journey starts with you.</h1>
+            <p>Tell us about yourself. We'll use your answers to build a career development experience around your goals.</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}" role="alert">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% set saved_interests = form_data.getlist('interests') if form_data else (profile.interests.split(', ') if profile and profile.interests else []) %}
+
+        <div class="journey-progress">
+            <div class="progress-top">
+                <span id="stepLabel">STEP 01 OF 04</span>
+                <span id="progressPercent">25% COMPLETE</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="step-names">
+                <span class="active">Education</span>
+                <span>Experience</span>
+                <span>Interests</span>
+                <span>Learning</span>
+            </div>
+        </div>
+
+        <form id="onboardingForm"
+              action="{{ url_for('profile.onboarding') }}"
+              method="POST">
+
+            <!-- STEP 1: ACADEMIC BACKGROUND -->
+            <section class="form-step active" data-step="1">
+
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <div>
+                        <h2>Your academic journey</h2>
+                        <p>Let's understand your educational background.</p>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="education_level">Education level *</label>
+                        <select id="education_level" name="education_level" required>
+                            <option value="">Select education level</option>
+                            {% for value in ['Undergraduate', 'Postgraduate', 'Diploma', 'Graduate', 'Other'] %}
+                            <option value="{{ value }}" {% if (form_data.get('education_level') if form_data else (profile.education_level if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="study_status">Current study status *</label>
+                        <select id="study_status" name="study_status" required>
+                            <option value="">Select your status</option>
+                            {% for value in ['Currently studying', 'Graduated', 'Discontinued'] %}
+                            <option value="{{ value }}" {% if (form_data.get('study_status') if form_data else (profile.study_status if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="degree">Degree / Course *</label>
+                        <input type="text" id="degree" name="degree"
+                               placeholder="e.g. B.E. Computer Science"
+                               maxlength="150"
+                               value="{{ form_data.get('degree', profile.degree if profile else '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="institution">Institution *</label>
+                        <input type="text" id="institution" name="institution"
+                               placeholder="College or institution name"
+                               maxlength="150"
+                               value="{{ form_data.get('institution', profile.institution if profile else '') }}"
+                               required>
+                    </div>
+
+                    <div class="form-group conditional-field" id="startYearGroup">
+                        <label for="study_start_year">Study start year *</label>
+                        <input type="number" id="study_start_year"
+                               name="study_start_year" min="1950" max="2036"
+                               placeholder="e.g. 2022"
+                               value="{{ form_data.get('study_start_year', profile.study_start_year if profile and profile.study_start_year else '') }}">
+                    </div>
+
+                    <div class="form-group conditional-field" id="graduationYearGroup">
+                        <label for="graduation_year" id="graduationLabel">Expected graduation year *</label>
+                        <input type="number" id="graduation_year"
+                               name="graduation_year" min="1950" max="2036"
+                               placeholder="e.g. 2026"
+                               value="{{ form_data.get('graduation_year', profile.graduation_year if profile and profile.graduation_year else '') }}">
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- STEP 2: EXPERIENCE AND SKILLS -->
+            <section class="form-step" data-step="2">
+
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <div>
+                        <h2>Your experience and skills</h2>
+                        <p>Every experience counts, including personal projects.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience_type">Which best describes you? *</label>
+                    <select id="experience_type" name="experience_type" required>
+                        <option value="">Select your experience</option>
+                        {% for value in ['Fresher', 'Internship', 'Employed', 'Freelance'] %}
+                        <option value="{{ value }}" {% if (form_data.get('experience_type') if form_data else (profile.experience_type if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group conditional-field" id="experienceDetailsGroup">
+                    <label for="experience_details">Tell us about your experience *</label>
+                    <textarea id="experience_details" name="experience_details"
+                              rows="4" maxlength="2000"
+                              placeholder="Mention your role, organisation, duration or relevant projects...">{{ form_data.get('experience_details', profile.experience_details if profile else '') }}</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="experience_level">How would you rate your current technical knowledge? *</label>
+                    <select id="experience_level" name="experience_level" required>
+                        <option value="">Select your level</option>
+                        {% for value in ['Beginner', 'Intermediate', 'Advanced'] %}
+                        <option value="{{ value }}" {% if (form_data.get('experience_level') if form_data else (profile.experience_level if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="skills">What skills do you currently have? *</label>
+                    <textarea id="skills" name="skills" rows="4"
+                              maxlength="2000"
+                              placeholder="e.g. Python, C, Java, SQL, HTML, CSS, communication..."
+                              required>{{ form_data.get('skills', profile.skills if profile else '') }}</textarea>
+                    <small class="field-hint">Include technical and transferable skills. Separate them with commas.</small>
+                </div>
+
+            </section>
+
+            <!-- STEP 3: INTERESTS AND CAREER ASPIRATIONS -->
+            <section class="form-step" data-step="3">
+
+                <div class="section-heading">
+                    <span class="section-number">03</span>
+                    <div>
+                        <h2>Discover what interests you</h2>
+                        <p>Your interests help us identify relevant technology career paths.</p>
+                    </div>
+                </div>
+
+                <div class="interest-grid">
+                    {% set interest_options = [
+                        'Technology and Computing',
+                        'Engineering',
+                        'Science and Research',
+                        'Life Sciences and Healthcare',
+                        'Business and Management',
+                        'Finance and Commerce',
+                        'Arts and Humanities',
+                        'Design and Creative Fields',
+                        'Still Exploring'
+                    ] %}
+                    {% for interest in interest_options %}
+                    <label class="interest-option">
+                        <input type="checkbox" name="interests"
+                               value="{{ interest }}"
+                               {% if interest in saved_interests %}checked{% endif %}>
+                        <span>{{ interest }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    <label for="career_goal">What career would you like to explore? *</label>
+                    <select id="career_goal" name="career_goal" required>
+                        <option value="">Choose a career direction</option>
+                        {% for value in [
+                            'AI Engineer', 'Machine Learning Engineer',
+                            'Data Scientist', 'Data Analyst',
+                            'Software Developer', 'Full Stack Developer',
+                            'Cybersecurity Analyst', 'Cloud Engineer',
+                            'UI/UX Designer', 'Bioinformatics Specialist',
+                            'FinTech Analyst', 'Not Sure', 'Other'
+                        ] %}
+                        <option value="{{ value }}" {% if (form_data.get('career_goal') if form_data else (profile.career_goal if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                    <small class="field-hint">Not sure? That's completely fine. We can help you explore.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="career_motivation">What motivates you to pursue this career?</label>
+                    <textarea id="career_motivation" name="career_motivation"
+                              rows="4" maxlength="2000"
+                              placeholder="Tell us about your goals, interests or the kind of problems you want to solve...">{{ form_data.get('career_motivation', profile.career_motivation if profile else '') }}</textarea>
+                </div>
+
+            </section>
+
+            <!-- STEP 4: LEARNING PREFERENCES -->
+            <section class="form-step" data-step="4">
+
+                <div class="section-heading">
+                    <span class="section-number">04</span>
+                    <div>
+                        <h2>Let's plan your learning journey</h2>
+                        <p>Help us create a roadmap that fits your schedule and learning style.</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="weekly_learning_hours">How many hours can you learn each week? *</label>
+                    <select id="weekly_learning_hours" name="weekly_learning_hours" required>
+                        <option value="">Choose your availability</option>
+                        {% for value, label in [
+                            (3, '1–3 hours'),
+                            (5, '4–5 hours'),
+                            (10, '6–10 hours'),
+                            (15, '11–15 hours'),
+                            (20, '16–20 hours'),
+                            (25, 'More than 20 hours')
+                        ] %}
+                        <option value="{{ value }}" {% if (form_data.get('weekly_learning_hours')|int if form_data else (profile.weekly_learning_hours if profile and profile.weekly_learning_hours else 0)) == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="learning_preference">How do you prefer to learn? *</label>
+                    <select id="learning_preference" name="learning_preference" required>
+                        <option value="">Select your learning style</option>
+                        {% for value in [
+                            'Hands-on projects',
+                            'Video courses',
+                            'Reading and documentation',
+                            'Interactive exercises',
+                            'A combination of methods'
+                        ] %}
+                        <option value="{{ value }}" {% if (form_data.get('learning_preference') if form_data else (profile.learning_preference if profile else '')) == value %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="completion-note">
+                    <strong>You're almost there!</strong>
+                    <p>Your answers will help PathPilot understand your starting point and prepare your personalised career journey.</p>
+                </div>
+
+            </section>
+
+            <div class="form-actions">
+                <button type="button" id="backButton" class="back-button" hidden>
+                    ← Back
+                </button>
+                <span class="action-spacer"></span>
+                <button type="button" id="nextButton" class="submit-button">
+                    Continue →
+                </button>
+                <button type="submit" id="submitButton" class="submit-button" hidden>
+                    Save my profile →
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <footer class="page-footer">
+        © 2026 PathPilot AI. Your career, your direction.
+    </footer>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/onboarding.js') }}"></script>
+</body>
+</html>

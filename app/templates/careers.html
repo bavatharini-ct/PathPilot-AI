@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Careers | PathPilot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/careers.css') }}">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">PathPilot<span>AI</span></a>
+
+        <div class="nav-right">
+    <span>Welcome, {{ user.name }}</span>
+    <a href="{{ url_for('career.journeys') }}" class="journey-link">
+        My Learning Journey
+    </a>
+    <a href="{{ url_for('auth.login') }}" class="logout">Logout</a>
+</div>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">YOUR FUTURE STARTS HERE</p>
+            <h1>Discover your <span>career path.</span></h1>
+            <p>Explore technology careers that match your interests, skills and ambitions.</p>
+        </section>
+
+        <section class="profile-summary">
+            <div>
+                <h3>Your career interests</h3>
+                <p>{{ profile.interests or "Not specified" }}</p>
+            </div>
+
+            <div>
+                <h3>Your current skills</h3>
+                <p>{{ profile.skills or "Not specified" }}</p>
+            </div>
+
+            <div>
+                <h3>Your career goal</h3>
+                <p>{{ profile.career_goal or "Still exploring" }}</p>
+            </div>
+        </section>
+
+        <!-- AI CAREER RECOMMENDATIONS -->
+
+        <section class="ai-section">
+
+            <div class="ai-heading">
+                <div>
+                    <p class="eyebrow">POWERED BY GEMINI AI</p>
+                    <h2>Find your best-fit career.</h2>
+                    <p>
+                        Let AI analyse your education, skills, interests and
+                        ambitions to discover suitable technology careers.
+                    </p>
+                </div>
+
+                <div class="ai-symbol">✦</div>
+            </div>
+
+            <button type="button" id="analyseCareerBtn" class="ai-button">
+                <span>✦</span>
+                Analyse My Career Fit
+                <span>→</span>
+            </button>
+
+            <p class="ai-note">
+                Your recommendations are generated using your saved student profile.
+            </p>
+
+            <div id="aiLoading" class="ai-loading" hidden>
+                <div class="loading-spinner"></div>
+                <p>Analysing your profile and discovering career opportunities...</p>
+            </div>
+
+            <div id="aiError" class="ai-error" role="alert" hidden></div>
+
+            <div id="aiResults" class="ai-results" hidden>
+
+                <div class="results-heading">
+                    <p class="eyebrow">YOUR PERSONAL CAREER INSIGHTS</p>
+                    <h3>Career paths recommended for you</h3>
+                    <p id="aiSummary"></p>
+                </div>
+
+                <div id="recommendationCards" class="recommendation-grid"></div>
+                <!-- AI PROJECT RECOMMENDATIONS -->
+
+<section id="projectSection" class="project-section" hidden>
+
+    <div class="results-heading">
+        <p class="eyebrow">YOUR PERSONAL PROJECT ROADMAP</p>
+        <h3 id="projectTitle">Projects for Your Career</h3>
+        <p id="projectIntroduction"></p>
+    </div>
+
+    <div id="projectLoading" class="ai-loading" hidden>
+        <div class="loading-spinner"></div>
+        <p>Finding practical projects for your career...</p>
+    </div>
+
+    <div id="projectError" class="ai-error" role="alert" hidden></div>
+
+    <div id="projectCards" class="project-grid"></div>
+
+</section>
+
+<section id="skillGapSection" class="skill-gap-section" hidden>
+    <div class="results-heading">
+        <p class="eyebrow">YOUR PERSONAL SKILL ANALYSIS</p>
+        <h3 id="skillGapTitle">Your Skill Gap Analysis</h3>
+        <p id="skillGapDescription">
+            Understand your current strengths and the skills you need to develop.
+        </p>
+    </div>
+
+    <div class="skill-gap-grid">
+        <article class="skill-gap-card existing-skill-card">
+            <h4>✓ Skills you already have</h4>
+            <div id="existingSkillList" class="skill-gap-list"></div>
+        </article>
+
+        <article class="skill-gap-card missing-skill-card">
+            <h4>↗ Skills to develop</h4>
+            <div id="missingSkillList" class="skill-gap-list"></div>
+        </article>
+    </div>
+
+    <div class="skill-next-step">
+        <p class="eyebrow">YOUR RECOMMENDED NEXT STEP</p>
+        <p id="skillNextStep"></p>
+    </div>
+</section>
+
+                <div id="roadmapLoading" class="ai-loading" hidden>
+    <div class="loading-spinner"></div>
+    <p>Building your personalised 12-week learning roadmap...</p>
+</div>
+
+<div id="roadmapError" class="ai-error" role="alert" hidden></div>
+
+<section id="roadmapResults" class="roadmap-results" hidden>
+    <div class="results-heading">
+        <p class="eyebrow">YOUR PERSONAL LEARNING JOURNEY</p>
+        <h3 id="roadmapTitle">Your Learning Roadmap</h3>
+        <p id="roadmapOverview"></p>
+        <p id="roadmapDuration"></p>
+    </div>
+
+    <div id="roadmapPhases" class="roadmap-phases"></div>
+    <div class="roadmap-navigation">
+    <a href="{{ url_for('career.journeys') }}"
+       class="roadmap-button">
+        View My Saved Learning Journey →
+    </a>
+</div>
+</section>
+
+            </div>
+
+        </section>
+
+        <!-- CAREER EXPLORER -->
+
+        <section class="career-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CAREER EXPLORER</p>
+                    <h2>Explore technology roles</h2>
+                </div>
+
+                <span>{{ careers|length }} career paths</span>
+            </div>
+
+            <div class="career-grid">
+
+                {% for career in careers %}
+
+                <article class="career-card">
+
+                    <span class="category">{{ career.category }}</span>
+
+                    <h3>{{ career.title }}</h3>
+
+                    <p>{{ career.description }}</p>
+
+                    <div class="skills">
+                        <strong>Key skills</strong>
+
+                        <div class="skill-list">
+                            {% for skill in career.skills %}
+                            <span>{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <span class="level">{{ career.level }}</span>
+
+                        <button type="button"
+                                class="explore-btn"
+                                onclick="showCareer('{{ career.title|e }}')">
+                            Explore role →
+                        </button>
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/careers.js') }}"></script>
+
+</body>
+</html>

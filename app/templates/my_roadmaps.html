@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Journey | PathPilot AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/my_roadmaps.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="{{ url_for('career.explore') }}" class="logo">
+        PathPilot<span>AI</span>
+    </a>
+    <div class="nav-right">
+        <span>My Learning Journey</span>
+        <a href="{{ url_for('career.explore') }}" class="back-link">Explore Careers</a>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <p class="eyebrow">YOUR GROWTH, YOUR JOURNEY</p>
+        <h1>Keep moving <span>forward.</span></h1>
+        <p>Every completed task brings you closer to your career goals.</p>
+    </section>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Learning journeys</span>
+            <h2 id="totalRoadmaps">0</h2>
+        </article>
+        <article class="stat-card">
+            <span>Tasks completed</span>
+            <h2 id="completedTasks">0</h2>
+        </article>
+        <article class="stat-card">
+            <span>Tasks remaining</span>
+            <h2 id="remainingTasks">0</h2>
+        </article>
+    </section>
+
+    <section class="journey-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR PERSONAL ROADMAPS</p>
+                <h2>My learning journeys</h2>
+            </div>
+        </div>
+
+        <div id="loadingMessage">Loading your learning journeys...</div>
+        <div id="errorMessage" class="error-message" hidden></div>
+
+        <div id="emptyMessage" class="empty-message" hidden>
+            <h3>Your journey starts here!</h3>
+            <p>You haven't saved a learning roadmap yet.</p>
+            <a href="{{ url_for('career.explore') }}">Explore careers →</a>
+        </div>
+
+        <div id="roadmapList" class="roadmap-grid"></div>
+    </section>
+
+    <section id="detailSection" class="detail-section" hidden>
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">YOUR LEARNING PLAN</p>
+                <h2 id="detailTitle"></h2>
+                <p id="detailOverview"></p>
+            </div>
+        </div>
+
+        <div class="progress-card">
+            <div class="progress-info">
+                <strong>Overall progress</strong>
+                <strong id="progressPercentage">0%</strong>
+            </div>
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+            <p id="progressCount">0 of 0 tasks completed</p>
+        </div>
+
+        <div id="taskList" class="phase-list"></div>
+    </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='js/my_roadmaps.js') }}"></script>
+
+</body>
+</html>

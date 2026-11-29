@@ -1,0 +1,29 @@
+
+# Secret API keys
+.env
+
+# Python virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local database
+pathpilot.db
+
+# Environment files
+.env.*
+!.env.example
+
+# Other virtual environments
+.venv/
+
+# Python bytecode
+*.py[cod]
+
+# Test cache
+.pytest_cache/
+
+# Instance data
+instance/

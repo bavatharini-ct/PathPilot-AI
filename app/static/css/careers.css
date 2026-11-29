@@ -1,0 +1,844 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #6657e8;
+    --primary-dark: #5142ce;
+    --background: #f7f7fc;
+    --surface: #ffffff;
+    --text: #202039;
+    --muted: #77778e;
+    --border: #e9e8f2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+.navbar {
+    height: 76px;
+    padding: 0 8%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+    margin-left: 3px;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.logout {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.container {
+    width: min(1160px, 88%);
+    margin: 0 auto;
+}
+
+.hero {
+    padding: 65px 0 35px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 13px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero > p:last-child {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.profile-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0 65px;
+}
+
+.profile-summary > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.profile-summary h3 {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.profile-summary p {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.career-section {
+    padding-bottom: 70px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 26px;
+    letter-spacing: -0.7px;
+}
+
+.section-heading > span {
+    color: var(--muted);
+    font-size: 13px;
+    padding-bottom: 5px;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.career-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 300px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(40, 35, 90, 0.08);
+}
+
+.category {
+    color: var(--primary);
+    background: #f0eeff;
+    border-radius: 20px;
+    padding: 6px 11px;
+    font-size: 10px;
+    font-weight: 700;
+    align-self: flex-start;
+    margin-bottom: 17px;
+}
+
+.career-card h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.career-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.skills {
+    margin-top: auto;
+}
+
+.skills strong {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-list span {
+    background: #f5f5fa;
+    color: #62627b;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 16px;
+}
+
+.level {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.explore-btn {
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.explore-btn:hover {
+    background: var(--primary-dark);
+}
+
+@media (max-width: 900px) {
+    .career-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        padding: 0 6%;
+    }
+
+    .nav-right {
+        gap: 12px;
+        font-size: 12px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding-top: 45px;
+    }
+
+    .profile-summary {
+        grid-template-columns: 1fr;
+        margin-bottom: 45px;
+    }
+
+    .career-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 21px;
+    }
+
+    .career-card {
+        min-height: 280px;
+    }
+}
+
+/* =====================================
+   AI CAREER RECOMMENDATIONS
+===================================== */
+
+.ai-section {
+    margin: 55px 0;
+    padding: 38px;
+    background: #f4f1ff;
+    border: 1px solid #e5ddff;
+    border-radius: 22px;
+}
+
+.ai-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.ai-heading h2 {
+    font-size: 30px;
+    margin: 10px 0;
+    color: #25213b;
+}
+
+.ai-heading > div:first-child > p:last-child {
+    color: #696477;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.ai-symbol {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: #e6dcff;
+    color: #7045d6;
+    font-size: 30px;
+}
+
+.ai-button {
+    margin-top: 24px;
+    padding: 15px 24px;
+    border: none;
+    border-radius: 12px;
+    background: #7045d6;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    transition: 0.2s ease;
+}
+
+.ai-button:hover {
+    background: #5832b8;
+    transform: translateY(-2px);
+}
+
+.ai-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.ai-note {
+    margin-top: 12px;
+    color: #777187;
+    font-size: 13px;
+}
+
+.ai-loading {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #55418a;
+}
+
+.ai-loading[hidden],
+.ai-error[hidden],
+.ai-results[hidden] {
+    display: none !important;
+}
+
+.loading-spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ddd3fa;
+    border-top-color: #7045d6;
+    border-radius: 50%;
+    animation: aiSpin 0.8s linear infinite;
+}
+
+@keyframes aiSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ai-error {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fff0f0;
+    color: #b42318;
+}
+
+.ai-results {
+    margin-top: 38px;
+}
+
+.results-heading h3 {
+    margin: 10px 0;
+    font-size: 23px;
+    color: #25213b;
+}
+
+.results-heading > p:last-child {
+    color: #696477;
+    line-height: 1.7;
+}
+
+.recommendation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.recommendation-card {
+    padding: 24px;
+    background: white;
+    border: 1px solid #e8e3f2;
+    border-radius: 16px;
+    min-width: 0;
+}
+
+.recommendation-card h3 {
+    color: #5634ad;
+    font-size: 19px;
+    margin-bottom: 13px;
+}
+
+.recommendation-card p {
+    color: #696477;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.recommendation-card h4 {
+    margin: 20px 0 7px;
+    color: #302a42;
+    font-size: 14px;
+}
+
+@media (max-width: 900px) {
+    .recommendation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ai-section {
+        padding: 24px 18px;
+    }
+
+    .ai-heading h2 {
+        font-size: 24px;
+    }
+
+    .ai-symbol {
+        width: 44px;
+        height: 44px;
+        font-size: 23px;
+    }
+
+    .recommendation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* =====================================
+   PERSONALISED LEARNING ROADMAP
+===================================== */
+
+.roadmap-results {
+    margin-top: 42px;
+    padding-top: 30px;
+    border-top: 1px solid #ded5f5;
+}
+
+.roadmap-results .results-heading {
+    margin-bottom: 24px;
+}
+
+.roadmap-results .results-heading h3 {
+    font-size: 25px;
+    color: #25213b;
+    margin: 10px 0;
+}
+
+.roadmap-results .results-heading p {
+    color: #696477;
+    line-height: 1.7;
+}
+
+.roadmap-phases {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.roadmap-phase {
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e5ddf5;
+    border-radius: 16px;
+    border-left: 4px solid #7045d6;
+    min-width: 0;
+}
+
+.roadmap-phase h3 {
+    font-size: 18px;
+    color: #5634ad;
+    margin-bottom: 8px;
+}
+
+.roadmap-weeks {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #f0eaff;
+    color: #7045d6 !important;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.roadmap-phase h4 {
+    margin: 18px 0 7px;
+    color: #302a42;
+    font-size: 14px;
+}
+
+.roadmap-phase p,
+.roadmap-phase li {
+    color: #696477;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.roadmap-phase ul {
+    padding-left: 20px;
+}
+
+.roadmap-phase li {
+    margin-bottom: 8px;
+}
+
+.roadmap-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #7045d6;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.roadmap-button:hover {
+    background: #5832b8;
+}
+
+.roadmap-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+@media (max-width: 700px) {
+    .roadmap-phases {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   SKILL GAP ANALYSIS
+===================================== */
+
+.skill-gap-section {
+    margin-top: 35px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eae8f1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(40, 30, 80, 0.04);
+}
+
+.skill-gap-section .results-heading {
+    margin-bottom: 25px;
+}
+
+.skill-gap-section .results-heading h3 {
+    font-size: 23px;
+    color: #24213a;
+    margin-bottom: 8px;
+}
+
+.skill-gap-section .results-heading > p:last-child {
+    color: #77758a;
+    font-size: 14px;
+}
+
+.skill-gap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.skill-gap-card {
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #eae8f1;
+}
+
+.skill-gap-card h4 {
+    font-size: 16px;
+    margin-bottom: 18px;
+    color: #24213a;
+}
+
+.existing-skill-card {
+    background: #f1faf5;
+    border-color: #d7eee1;
+}
+
+.missing-skill-card {
+    background: #fff8ee;
+    border-color: #f3e4c9;
+}
+
+.skill-gap-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.existing-skill-card .skill-tag {
+    background: #dcf3e6;
+    color: #21734c;
+}
+
+.missing-skill-card .skill-tag {
+    background: #ffedcf;
+    color: #95601c;
+}
+
+.skill-gap-list > p {
+    color: #77758a;
+    font-size: 14px;
+}
+
+.skill-next-step {
+    padding: 22px;
+    background: #f3f0ff;
+    border: 1px solid #e4defc;
+    border-radius: 14px;
+}
+
+.skill-next-step .eyebrow {
+    margin-bottom: 8px;
+}
+
+.skill-next-step > p:last-child {
+    color: #393451;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.skill-analysis-button {
+    padding: 10px 15px;
+    margin-top: 16px;
+    margin-right: 8px;
+    border: 1px solid #7057d9;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #7057d9;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.skill-analysis-button:hover {
+    background: #7057d9;
+    color: #ffffff;
+}
+
+.skill-analysis-button:focus-visible,
+.roadmap-button:focus-visible {
+    outline: 3px solid #b8a9ff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .skill-gap-section {
+        padding: 20px;
+    }
+
+    .skill-gap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-gap-card {
+        padding: 18px;
+    }
+}
+
+/* My Learning Journey navigation */
+
+.journey-link {
+    text-decoration: none;
+    color: #7057d9;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 9px 14px;
+    border: 1px solid #e4defc;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.journey-link:hover {
+    background: #f3f0ff;
+    border-color: #7057d9;
+}
+
+.journey-link:focus-visible {
+    outline: 3px solid #b8a9ff;
+    outline-offset: 3px;
+}
+
+/* AI PROJECT RECOMMENDATIONS */
+
+.project-section {
+    margin-top: 40px;
+    padding-top: 30px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.project-card {
+    background: #ffffff;
+    border: 1px solid #e8e4f0;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 18px rgba(40, 30, 70, 0.05);
+}
+
+.project-card h4 {
+    font-size: 19px;
+    margin: 14px 0 10px;
+    color: #28223d;
+}
+
+.project-card h5 {
+    font-size: 14px;
+    margin: 20px 0 8px;
+    color: #51446f;
+}
+
+.project-card p,
+.project-card li {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #686477;
+}
+
+.project-card ul {
+    padding-left: 20px;
+}
+
+.project-difficulty {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #f0ebff;
+    color: #7050a5;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.project-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 9px;
+    background: #eee8ff;
+    color: #6546a0;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.project-button:hover {
+    background: #dfd3ff;
+}
+
+.project-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+@media (max-width: 700px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}

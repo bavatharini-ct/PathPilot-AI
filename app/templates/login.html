@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Sign in to your PathPilot account and continue your career journey.">
+
+    <title>Sign In | PathPilot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <main class="auth-layout">
+
+        <section class="brand-panel">
+
+            <a href="#" class="brand">
+                <span class="brand-mark">P</span>
+                <span>PathPilot</span>
+            </a>
+
+            <div class="brand-content">
+                <span class="eyebrow">YOUR CAREER. YOUR DIRECTION.</span>
+
+                <h1>Your next step starts here.</h1>
+
+                <p>
+                    Pick up where you left off. Keep learning,
+                    building skills and moving closer to your
+                    career goals.
+                </p>
+            </div>
+
+            <div class="brand-footer">
+                Every step forward counts.
+            </div>
+
+        </section>
+
+        <section class="form-panel">
+
+            <div class="form-container">
+
+                <div class="mobile-brand">
+                    <span class="brand-mark">P</span>
+                    <span>PathPilot</span>
+                </div>
+
+                <div class="form-heading">
+                    <span class="eyebrow">WELCOME BACK</span>
+
+                    <h2>Sign in to PathPilot</h2>
+
+                    <p>
+                        Enter your account details to continue
+                        your journey.
+                    </p>
+                </div>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}"
+                                 role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('auth.login') }}"
+                      method="POST"
+                      id="loginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            maxlength="150"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="password-field">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        Sign in
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                </form>
+
+                <p class="login-prompt">
+                    Don't have an account?
+                    <a href="{{ url_for('auth.register') }}">
+                        Create account
+                    </a>
+                </p>
+
+                <p class="form-footer">
+                    Your career journey continues with PathPilot.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+</html>
